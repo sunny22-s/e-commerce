@@ -1,0 +1,107 @@
+{% extends 'main.html' %}
+
+
+{% block content %}
+
+<style>
+
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+}
+
+h2 {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.category {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.category form input,
+.category a {
+    padding: 8px 14px;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.category form input:hover,
+.category a:hover {
+    background-color: #2980b9;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.product-card img {
+    height: 80px;
+    width: 80px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.product-card a {
+    display: inline-block;
+    margin: 5px;
+    padding: 6px 10px;
+    background-color: #2ecc71;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.product-card a:last-child {
+    background-color: #9b59b6;
+}
+
+.product-card a:hover {
+    opacity: 0.85;
+}
+
+</style>
+    <h2>homepage</h2>
+    <div class="category">
+        {% for i in category %}
+            <form action="">
+                <input type="submit" value="{{i}}" name="cat">
+            </form>
+        {% endfor %}
+        <a href="{% url 'home' %}">All Products</a>
+    </div>
+    <center>
+        {% if nomatch %}
+            <h2>No Products..!</h2>
+        {% endif %}
+    </center>
+    <center>
+        {% for i in all_products %}
+            <img src="{{i.pimages.url}}" alt="" style="height: 50px;width: 50px;"> <br>
+            {{i.pname}} // {{i.pdesc}} // {{i.price}} 
+            <a href="{% url 'addtocart' i.id %}">Add to cart</a>
+            <a href="">Details</a> <br>
+        {% endfor %}
+    </center>
+{% endblock %}
